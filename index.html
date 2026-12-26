@@ -1,37 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jarvis</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<style>
-body{background:#000;color:#00e5ff;font-family:Arial;text-align:center;padding-top:80px}
-button{background:#00e5ff;border:none;padding:15px 40px;border-radius:30px;font-size:18px;font-weight:bold}
-</style>
-</head>
-<body>
-<h1>J.A.R.V.I.S</h1>
-<p id="status">Tap Speak and talk to me</p>
-<button onclick="listen()">🎤 Speak</button>
-<script>
-function say(t){
-document.getElementById('status').innerText=t;
-speechSynthesis.speak(new SpeechSynthesisUtterance(t));
-}
-function openApp(name,url){
-say('Opening '+name);
-setTimeout(function(){window.open(url);},800);
-}
-function listen(){
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){document.getElementById('status').innerText='Mic not supported in this browser';return;}
-const r=new SR();
-r.lang='en-IN';
-r.onstart=function(){document.getElementById('status').innerText='Listening... speak now';};
-r.onerror=function(e){document.getElementById('status').innerText='Error: '+e.error;};
-r.onresult=function(e){
 let q=e.results[0][0].transcript.toLowerCase();
 document.getElementById('status').innerText='You: '+q;
 setTimeout(function(){
@@ -65,3 +31,4 @@ r.start();
 </script>
 </body>
 </html>
+
