@@ -1,11 +1,40 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><title>Jarvis</title><style>body{background:#000;color:#0ff;text-align:center;font-family:Arial;padding-top:60px}button{background:#0ff;border:0;padding:20px 40px;font-size:22px;border-radius:50px}#t{font-size:20px;margin:30px}</style></head><body><h1>J.A.R.V.I.S</h1><div id="t">Tap and speak</div><button onclick="go()">🎤 Speak</button><script>
-function say(s){document.getElementById('t').innerText=s;speechSynthesis.speak(new SpeechSynthesisUtterance(s))}
-function go(){let r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-IN';r.onresult=e=>{let q=e.results[0][0].transcript.toLowerCase();document.getElementById('t').innerText=q;
-if(q.includes('time'))say('Time is '+new Date().toLocaleTimeString());
-else if(q.includes('date'))say(new Date().toDateString());
-else if(q.includes('hello')||q.includes('hi'))say('Hello Kartik, I am Jarvis');
-else if(q.includes('joke'))say('Why did computer go to doctor? It had a virus');
-else if(q.includes('youtube')){say('Opening YouTube');location='https://youtube.com'}
-else if(q.includes('google')){say('Opening Google');location='https://google.com'}
-else say('You said '+q)};r.start()}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarvis</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<style>
+body{background:#000;color:#00e5ff;font-family:Arial;text-align:center;padding-top:80px}
+button{background:#00e5ff;border:none;padding:15px 40px;border-radius:30px;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<p id="status">Tap Speak and talk to me</p>
+<button onclick="listen()">🎤 Speak</button>
+<script>
+function say(t){
+document.getElementById('status').innerText=t;
+speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+}
+function openApp(name,url){
+say('Opening '+name);
+setTimeout(function(){window.open(url);},800);
+}
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const r=new SR();
+r.lang='en-IN';
+r.onresult=function(e){
+let q=e.results[0][0].transcript.toLowerCase();
+document.getElementById('status').innerText='You: '+q;
+setTimeout(function(){
+if(q.includes('hello')||q.includes('hi'))say('Hello sir, how can I help you?');
+else if(q.includes('your name')||q.includes('who are you'))say('I am Jarvis, your personal assistant');
+else if(q.includes('how are you'))say('I am fine sir, thank you');
+else if(q.includes('answer')||q.includes('question'))say('Yes sir, ask me time, date, joke, or say open Instagram');
+else if(q.includes('time'))say('The time is '+new Date().toLocaleTimeString());
+else if(q.includes('date')||q.includes('day'))say('Today is '+new Date().toDateString());
