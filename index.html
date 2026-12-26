@@ -1,34 +1,47 @@
-let q=e.results[0][0].transcript.toLowerCase();
-document.getElementById('status').innerText='You: '+q;
-setTimeout(function(){
-if(q.includes('hello')||q.includes('hi'))say('Hello sir, how can I help you?');
-else if(q.includes('your name')||q.includes('who are you'))say('I am Jarvis, your personal assistant');
-else if(q.includes('how are you'))say('I am fine sir, thank you');
-else if(q.includes('answer')||q.includes('question'))say('Yes sir, ask me time, date, joke, or say open Instagram');
-else if(q.includes('time'))say('The time is '+new Date().toLocaleTimeString());
-else if(q.includes('date')||q.includes('day'))say('Today is '+new Date().toDateString());
-else if(q.includes('joke'))say('Why did the computer go to doctor? Because it had a virus');
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jarvis</title><link rel="manifest" href="manifest.json"><style>body{background:#000;color:#00e5ff;font-family:Arial;text-align:center;padding-top:60px}button{background:#00e5ff;border:0;padding:15px 40px;border-radius:30px;font-size:18px;font-weight:bold}</style></head>
+<body><h1>J.A.R.V.I.S</h1><p id="status">Tap Speak</p><button onclick="listen()">🎤 Speak</button>
+<script>
+function say(t){status.innerText=t;speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+function openApp(n,u){say('Opening '+n);setTimeout(()=>window.open(u),800)}
+function listen(){
+let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-IN';
+r.onstart=()=>status.innerText='Listening...';
+r.onerror=e=>status.innerText='Error: '+e.error;
+r.onresult=async e=>{
+let q=e.results[0][0].transcript.toLowerCase();status.innerText='You: '+q;
+if(q.includes('search'))openApp('search','https://google.com/search?q='+encodeURIComponent(q.replace('search karo','').replace('search','')));
+else if(q.includes('gana')||q.includes('gaana')||q.includes('song')||q.includes('play')){let s=q.replace('play','').replace('gaana chalao','').replace('gana chalao','').replace('chalao','').replace('song','').trim()||'hindi songs';openApp('song','https://youtube.com/results?search_query='+encodeURIComponent(s))}
+else if(q.includes('battery')){let b=await navigator.getBattery();say('Battery '+Math.round(b.level*100)+' percent')}
+else if(q.includes('weather')||q.includes('mausam'))openApp('weather','https://google.com/search?q=weather+today');
+else if(q.includes('news')||q.includes('khabar'))openApp('news','https://news.google.com');
+else if(q.includes('score')||q.includes('cricket')||q.includes('ipl'))openApp('score','https://google.com/search?q=cricket+score');
+else if(q.includes('timer')){let n=parseInt(q.match(/\d+/))||1;say(n+' minute timer set');setTimeout(()=>{say('Time ho gaya sir');alert('Timer complete')},n*60000)}
+else if(q.includes('note karo')){localStorage.note=q.replace('note karo','');say('Note kar liya sir')}
+else if(q.includes('mera note'))say(localStorage.note?'Aapka note: '+localStorage.note:'Koi note nahi');
+else if(q.includes('calculate')||q.includes('plus')||q.includes('minus')){let s=q.replace('calculate','').replace('plus','+').replace('minus','-').replace('into','*').replace(/[^0-9+\-*/. ]/g,'');try{say('Answer '+Function('return '+s)())}catch(x){say('Samajh nahi aaya')}}
+else if(q.includes('coin'))say(Math.random()<.5?'Heads':'Tails');
+else if(q.includes('dice'))say('Dice '+(Math.floor(Math.random()*6)+1));
+else if(q.includes('hello')||q.includes('namaste')||q.includes('hi'))say('Hello sir');
+else if(q.includes('name')||q.includes('naam')||q.includes('kaun'))say('Mera naam Jarvis hai');
+else if(q.includes('kaise ho')||q.includes('how are you'))say('Main theek hoon sir');
+else if(q.includes('time')||q.includes('baje'))say('Time is '+new Date().toLocaleTimeString());
+else if(q.includes('date')||q.includes('tareekh'))say('Today is '+new Date().toDateString());
+else if(q.includes('joke')||q.includes('chutkula'))say('Computer doctor ke paas kyun gaya? Use virus ho gaya tha');
 else if(q.includes('youtube'))openApp('YouTube','https://youtube.com');
-else if(q.includes('instagram')||q.includes('insta'))openApp('Instagram','https://instagram.com');
+else if(q.includes('insta'))openApp('Instagram','https://instagram.com');
 else if(q.includes('whatsapp'))openApp('WhatsApp','https://wa.me');
 else if(q.includes('facebook'))openApp('Facebook','https://facebook.com');
 else if(q.includes('snapchat'))openApp('Snapchat','https://snapchat.com');
-else if(q.includes('twitter'))openApp('X','https://x.com');
 else if(q.includes('telegram'))openApp('Telegram','https://web.telegram.org');
 else if(q.includes('spotify'))openApp('Spotify','https://open.spotify.com');
-else if(q.includes('gmail')||q.includes('mail'))openApp('Gmail','https://mail.google.com');
-else if(q.includes('maps')||q.includes('map'))openApp('Maps','https://maps.google.com');
+else if(q.includes('gmail'))openApp('Gmail','https://mail.google.com');
+else if(q.includes('map'))openApp('Maps','https://maps.google.com');
 else if(q.includes('amazon'))openApp('Amazon','https://amazon.in');
 else if(q.includes('flipkart'))openApp('Flipkart','https://flipkart.com');
 else if(q.includes('google'))openApp('Google','https://google.com');
-else if(q.includes('thank'))say('You are welcome sir');
+else if(q.includes('thank')||q.includes('shukriya'))say('Welcome sir');
 else if(q.includes('bye'))say('Goodbye sir');
-else say('Sorry sir, I do not know that yet');
-},500);
-};
-r.start();
-}
-</script>
-</body>
-</html>
-
+else say('Sorry sir, ye nahi aata');
+};r.start()}
+</script></body></html>
