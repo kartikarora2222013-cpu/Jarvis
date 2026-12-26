@@ -26,8 +26,11 @@ setTimeout(function(){window.open(url);},800);
 }
 function listen(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){document.getElementById('status').innerText='Mic not supported in this browser';return;}
 const r=new SR();
 r.lang='en-IN';
+r.onstart=function(){document.getElementById('status').innerText='Listening... speak now';};
+r.onerror=function(e){document.getElementById('status').innerText='Error: '+e.error;};
 r.onresult=function(e){
 let q=e.results[0][0].transcript.toLowerCase();
 document.getElementById('status').innerText='You: '+q;
@@ -38,3 +41,27 @@ else if(q.includes('how are you'))say('I am fine sir, thank you');
 else if(q.includes('answer')||q.includes('question'))say('Yes sir, ask me time, date, joke, or say open Instagram');
 else if(q.includes('time'))say('The time is '+new Date().toLocaleTimeString());
 else if(q.includes('date')||q.includes('day'))say('Today is '+new Date().toDateString());
+else if(q.includes('joke'))say('Why did the computer go to doctor? Because it had a virus');
+else if(q.includes('youtube'))openApp('YouTube','https://youtube.com');
+else if(q.includes('instagram')||q.includes('insta'))openApp('Instagram','https://instagram.com');
+else if(q.includes('whatsapp'))openApp('WhatsApp','https://wa.me');
+else if(q.includes('facebook'))openApp('Facebook','https://facebook.com');
+else if(q.includes('snapchat'))openApp('Snapchat','https://snapchat.com');
+else if(q.includes('twitter'))openApp('X','https://x.com');
+else if(q.includes('telegram'))openApp('Telegram','https://web.telegram.org');
+else if(q.includes('spotify'))openApp('Spotify','https://open.spotify.com');
+else if(q.includes('gmail')||q.includes('mail'))openApp('Gmail','https://mail.google.com');
+else if(q.includes('maps')||q.includes('map'))openApp('Maps','https://maps.google.com');
+else if(q.includes('amazon'))openApp('Amazon','https://amazon.in');
+else if(q.includes('flipkart'))openApp('Flipkart','https://flipkart.com');
+else if(q.includes('google'))openApp('Google','https://google.com');
+else if(q.includes('thank'))say('You are welcome sir');
+else if(q.includes('bye'))say('Goodbye sir');
+else say('Sorry sir, I do not know that yet');
+},500);
+};
+r.start();
+}
+</script>
+</body>
+</html>
