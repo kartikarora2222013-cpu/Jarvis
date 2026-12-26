@@ -1,9 +1,10 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jarvis</title><style>body{background:#000;color:#0ff;text-align:center;font-family:Arial;padding-top:60px}button{background:#0ff;border:0;padding:20px 40px;font-size:22px;border-radius:50px}#t{font-size:20px;margin:30px}</style></head><body><h1>J.A.R.V.I.S</h1><div id="t">Tap and speak</div><button onclick="go()">🎤 Speak</button><script>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><title>Jarvis</title><style>body{background:#000;color:#0ff;text-align:center;font-family:Arial;padding-top:60px}button{background:#0ff;border:0;padding:20px 40px;font-size:22px;border-radius:50px}#t{font-size:20px;margin:30px}</style></head><body><h1>J.A.R.V.I.S</h1><div id="t">Tap and speak</div><button onclick="go()">🎤 Speak</button><script>
 function say(s){document.getElementById('t').innerText=s;speechSynthesis.speak(new SpeechSynthesisUtterance(s))}
 function go(){let r=new(window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-IN';r.onresult=e=>{let q=e.results[0][0].transcript.toLowerCase();document.getElementById('t').innerText=q;
 if(q.includes('time'))say('Time is '+new Date().toLocaleTimeString());
 else if(q.includes('date'))say(new Date().toDateString());
 else if(q.includes('hello')||q.includes('hi'))say('Hello Kartik, I am Jarvis');
+else if(q.includes('joke'))say('Why did computer go to doctor? It had a virus');
 else if(q.includes('youtube')){say('Opening YouTube');location='https://youtube.com'}
 else if(q.includes('google')){say('Opening Google');location='https://google.com'}
 else say('You said '+q)};r.start()}
